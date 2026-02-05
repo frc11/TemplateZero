@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - SYSTEM HALTED</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <style>
+        /* Embedding critical BSOD styles to ensure they load even if CSS fails */
+        body.bsod-body {
+            background-color: #000082;
+            color: #ffffff;
+            font-family: 'Lucida Console', 'Courier New', monospace;
+            height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .bsod-btn {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-family: inherit;
+            padding: 1rem 2rem;
+            margin-top: 2rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.1s;
+        }
+
+        .bsod-btn:hover {
+            background: #ffffff;
+            color: #000082;
+        }
+    </style>
+</head>
+
+<body class="bsod-body">
+    <div class="bsod-container" style="text-align: left; max-width: 800px;">
+        <p
+            style="background: #aaa; color: #000082; display: inline-block; padding: 0 4px; font-weight: bold; margin-bottom: 20px;">
+            WINDOWS
+        </p>
+
+        <p class="text-xl md:text-2xl mb-8">
+            A fatal exception 0E has occurred at 0028:C0034B23 in VXD VMM(01) + 00004B23.
+            The current application will be terminated.
+        </p>
+
+        <h1 class="text-4xl md:text-6xl font-bold mb-8">
+            FATAL ERROR.<br>SYSTEM HALTED.
+        </h1>
+
+        <ul class="list-disc pl-8 space-y-2 mb-8 text-lg opacity-80">
+            <li>Press any key to terminate the current application.</li>
+            <li>Press CTRL+ALT+DEL again to restart your computer. You will lose any unsaved information in all
+                applications.</li>
+            <li>Error Code: 404_PAGE_NOT_FOUND_EXCEPTION</li>
+        </ul>
+
+        <p class="mb-12">
+            Press any key to continue<span class="blink-underscore">_</span>
+        </p>
+
+        <div style="text-align: center;">
+            <a href="/" class="bsod-btn">
+                > SYSTEM REBOOT (RETURN HOME)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Add "press any key" functionality to redirect home
+        document.addEventListener('keydown', (e) => {
+            // Optional: Don't redirect on modifier keys alone
+            if (e.key.length === 1 || e.key === 'Enter') {
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030303;
+  --color-primary: #00ff41;
+  --color-secondary: #7000ff;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+@layer base {
+  * {
+    @apply font-mono;
+    cursor: none !important;
+    /* Hide default cursor */
+  }
+
+  :root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-primary;
+    margin: 0;
+    min-height: 100vh;
+    overflow-y: scroll;
+  }
+
+  /* Remove native scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #030303;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00ff41;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00cc33;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #00ff41 #030303;
+  }
+
+  /* Terminal CTA Button */
+  .cta-terminal {
+    position: relative;
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #00ff41;
+    background: transparent;
+    border: 2px solid #00ff41;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.5), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .cta-terminal:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.8), inset 0 0 30px rgba(0, 255, 65, 0.2);
+    transform: scale(1.02);
+  }
+
+  /* Blinking cursor */
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Glitch effect on hover */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text:hover {
+    animation: glitch 0.3s infinite;
+  }
+
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+
+    20% {
+      transform: translate(-2px, 2px);
+    }
+
+    40% {
+      transform: translate(-2px, -2px);
+    }
+
+    60% {
+      transform: translate(2px, 2px);
+    }
+
+    80% {
+      transform: translate(2px, -2px);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  /* Marquee Animation */
+  .marquee-track {
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes tech-float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Redacted Text Effect */
+  .redacted {
+    background-color: currentColor;
+    color: transparent;
+    border-radius: 2px;
+    padding: 0 4px;
+    transition: all 0.3s ease;
+    cursor: help;
+    user-select: none;
+  }
+
+  .redacted:hover {
+    background-color: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary);
+  }
+
+  /* Logo Glitch Effect */
+  .logo-glitch {
+    filter: url('#glitch-filter') grayscale(100%) brightness(0.7) opacity(0.7);
+    transition: all 0.3s ease;
+  }
+
+  .logo-glitch:hover {
+    filter: none;
+    /* Removes SVG filter and grayscale */
+    opacity: 1;
+    transform: scale(1.05);
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    /* Glowing text if text-based */
+  }
+
+  /* Carousel Animation (Reusing existing marquee keyframes if possible, 
+     but let's make a slower one for logos) */
+  .logo-track {
+    animation: marquee 30s linear infinite;
+  }
+
+  /* Digital Stats Styles */
+  /* Using a fallback to Courier/Monospace styled to look like segments 
+     if we don't load a specific font, but we can style standard fonts to look digital */
+  .font-digital {
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 0.1em;
+    text-shadow:
+      0 0 5px rgba(0, 255, 65, 0.8),
+      0 0 10px rgba(0, 255, 65, 0.5);
+  }
+
+  /* Warning Border Animation */
+  .border-warning {
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    overflow: hidden;
+  }
+
+  .border-warning::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: -2px;
+    /* Border width */
+    border-radius: inherit;
+    background: linear-gradient(45deg, #00ff41, transparent, #00ff41);
+    z-index: -1;
+    animation: border-flash 2s linear infinite;
+  }
+
+  /* Alternative approach: Box Shadow flash */
+  .box-flash {
+    animation: box-flash 2s infinite;
+    border: 1px solid #00ff41;
+  }
+
+  @keyframes box-flash {
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px #00ff41, inset 0 0 5px #00ff41;
+      border-color: #00ff41;
+    }
+
+    50% {
+      box-shadow: 0 0 20px #00ff41, inset 0 0 10px #00ff41;
+      border-color: #fff;
+    }
+  }
+}
